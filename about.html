@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Về Chúng Tôi - Cửa Hàng Đồ Ăn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* style.css được tích hợp tại đây */
+        :root {
+            --primary-color: #ff6347;
+            --secondary-color: #f8f8f8;
+            --text-color: #333;
+            --white: #fff;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+        header {
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        main {
+            padding: 2rem 0;
+        }
+        .about-section {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        .about-section h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .about-section p {
+            font-size: 1.1rem;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+        footer {
+            background-color: var(--text-color);
+            color: var(--white);
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-bar">
+            <div class="logo">
+                <a href="index.html">FoodShop</a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Trang Chủ</a>
+                <a href="about.html">Về Chúng Tôi</a>
+                <a href="contact.html">Liên Hệ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="about-section">
+            <h1>Về Chúng Tôi</h1>
+            <p>FoodShop được thành lập với niềm đam mê mang đến những món ăn ngon, chất lượng và an toàn vệ sinh thực phẩm đến với mọi người. Chúng tôi tin rằng, mỗi bữa ăn không chỉ là để no bụng mà còn là khoảnh khắc của sự tận hưởng và hạnh phúc.</p>
+            <p>Đội ngũ của chúng tôi luôn nỗ lực không ngừng để tìm kiếm, chế biến và sáng tạo ra những món ăn độc đáo, từ những món truyền thống đậm đà bản sắc Việt Nam cho đến những món ăn hiện đại, phù hợp với khẩu vị đa dạng của khách hàng.</p>
+            <p>Chúng tôi cam kết sử dụng nguyên liệu tươi ngon, có nguồn gốc rõ ràng, quy trình chế biến khép kín, đảm bảo an toàn tuyệt đối. Hãy để FoodShop trở thành người bạn đồng hành tin cậy trong mỗi bữa ăn của bạn và gia đình!</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Cửa Hàng Đồ Ăn. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

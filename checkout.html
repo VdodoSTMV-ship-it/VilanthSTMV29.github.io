@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán - Cửa Hàng Đồ Ăn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* style.css được tích hợp tại đây */
+        :root {
+            --primary-color: #ff6347;
+            --secondary-color: #f8f8f8;
+            --text-color: #333;
+            --white: #fff;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+        header {
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        main {
+            padding: 2rem 0;
+        }
+        .checkout-section {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        .checkout-section h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        #cart-items {
+            list-style: none;
+            padding: 0;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            margin-right: 20px;
+        }
+        .item-info {
+            flex-grow: 1;
+        }
+        .item-info h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--text-color);
+        }
+        .item-info p {
+            margin: 5px 0 0;
+            color: #666;
+        }
+        .item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .quantity-btn {
+            background-color: #eee;
+            border: 1px solid #ccc;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+        .quantity-btn:hover {
+            background-color: #ddd;
+        }
+        #total-price {
+            text-align: right;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .checkout-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            width: 100%;
+            cursor: pointer;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+        .checkout-btn:hover {
+            background-color: #e5533d;
+        }
+        footer {
+            background-color: var(--text-color);
+            color: var(--white);
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-bar">
+            <div class="logo">
+                <a href="index.html">FoodShop</a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Trang Chủ</a>
+                <a href="about.html">Về Chúng Tôi</a>
+                <a href="contact.html">Liên Hệ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="checkout-section">
+            <h1>Giỏ Hàng</h1>
+            <ul id="cart-items">
+                <!-- Các sản phẩm trong giỏ hàng sẽ được hiển thị tại đây -->
+            </ul>
+            <div id="total-price">Tổng cộng: 0đ</div>
+            <button class="checkout-btn" id="place-order-btn">Đặt Hàng</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Cửa Hàng Đồ Ăn. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // checkout.js được tích hợp tại đây
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const totalPriceElement = document.getElementById('total-price');
+            const placeOrderBtn = document.getElementById('place-order-btn');
+
+            let cart = JSON.parse(sessionStorage.getItem('cart')) || [];
+
+            // Hiển thị sản phẩm trong giỏ hàng
+            const renderCartItems = () => {
+                cartItemsContainer.innerHTML = '';
+                let totalPrice = 0;
+                
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p style="text-align:center; color:#666;">Giỏ hàng của bạn đang trống.</p>';
+                    totalPriceElement.textContent = 'Tổng cộng: 0đ';
+                    placeOrderBtn.style.display = 'none';
+                    return;
+                }
+
+                placeOrderBtn.style.display = 'block';
+                
+                cart.forEach(item => {
+                    const listItem = document.createElement('li');
+                    listItem.classList.add('cart-item');
+                    const itemTotalPrice = item.price * item.quantity;
+                    totalPrice += itemTotalPrice;
+
+                    listItem.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="item-info">
+                            <h3>${item.name}</h3>
+                            <p>${item.price.toLocaleString('vi-VN')}đ x ${item.quantity}</p>
+                        </div>
+                        <div class="item-actions">
+                            <button class="quantity-btn remove" data-id="${item.id}">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn add" data-id="${item.id}">+</button>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(listItem);
+                });
+                
+                totalPriceElement.textContent = `Tổng cộng: ${totalPrice.toLocaleString('vi-VN')}đ`;
+
+                // Gắn sự kiện cho nút tăng/giảm số lượng
+                document.querySelectorAll('.quantity-btn').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const productId = parseInt(e.target.dataset.id);
+                        const action = e.target.classList.contains('add') ? 'add' : 'remove';
+                        updateQuantity(productId, action);
+                    });
+                });
+            };
+
+            // Cập nhật số lượng sản phẩm
+            const updateQuantity = (id, action) => {
+                const itemIndex = cart.findIndex(item => item.id === id);
+                if (itemIndex > -1) {
+                    if (action === 'add') {
+                        cart[itemIndex].quantity++;
+                    } else if (action === 'remove') {
+                        cart[itemIndex].quantity--;
+                        if (cart[itemIndex].quantity <= 0) {
+                            cart.splice(itemIndex, 1); // Xóa sản phẩm nếu số lượng về 0
+                        }
+                    }
+                    sessionStorage.setItem('cart', JSON.stringify(cart));
+                    renderCartItems();
+                }
+            };
+
+            // Xử lý nút đặt hàng
+            placeOrderBtn.addEventListener('click', () => {
+                alert('Đơn hàng của bạn đã được đặt thành công! Cảm ơn bạn đã mua sắm.');
+                sessionStorage.removeItem('cart'); // Xóa giỏ hàng sau khi đặt hàng
+                cart = [];
+                renderCartItems();
+            });
+
+            // Chạy hàm khi trang được tải
+            renderCartItems();
+        });
+    </script>
+</body>
+</html>

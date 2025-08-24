@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - Cửa Hàng Đồ Ăn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome cho icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* style.css được tích hợp tại đây */
+        :root {
+            --primary-color: #ff6347; /* Màu đỏ cam */
+            --secondary-color: #f8f8f8; /* Màu xám nhạt */
+            --text-color: #333;
+            --white: #fff;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+        header {
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        .cart-icon {
+            position: relative;
+            margin-left: 20px;
+        }
+        .cart-icon a {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+        .cart-count {
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-size: 0.7rem;
+            font-weight: bold;
+            border-radius: 50%;
+            padding: 2px 6px;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+        }
+        main {
+            padding: 2rem 0;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 15px;
+        }
+        .product-info h3 {
+            margin: 10px 0;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+        .product-info p {
+            font-size: 0.9rem;
+            color: #666;
+            min-height: 40px;
+        }
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+        .add-to-cart-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .add-to-cart-btn:hover {
+            background-color: #e5533d;
+        }
+        footer {
+            background-color: var(--text-color);
+            color: var(--white);
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-bar">
+            <div class="logo">
+                <a href="index.html">Tarmsung</a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Trang Chủ</a>
+                <a href="about.html">Về Chúng Tôi</a>
+                <a href="contact.html">Liên Hệ</a>
+            </nav>
+            <div class="cart-icon">
+                <a href="checkout.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Menu</h1>
+        <div class="products-grid" id="products-grid">
+            <!-- Sản phẩm sẽ được render tại đây bằng JavaScript -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Cửa Hàng Đồ Ăn. Tarmsung.</p>
+    </footer>
+
+    <script>
+        // script.js và product.json được tích hợp tại đây
+        document.addEventListener('DOMContentLoaded', () => {
+            const productsData = [
+                {
+                    "id": 1,
+                    "name": "Bún chả Hà Nội",
+                    "description": "Bún chả Hà Nội trứ danh, thịt nướng thơm ngon, chả viên đậm đà.",
+                    "price": 35000,
+                    "image": "https://tse2.mm.bing.net/th/id/OIP.7CPU7nS8rZ00up6qWW96ggHaFj?pid=Api&P=0&h=220"
+                },
+                {
+                    "id": 2,
+                    "name": "Phở bò",
+                    "description": "Phở bò truyền thống, nước dùng thanh ngọt, thịt bò tái mềm.",
+                    "price": 40000,
+                    "image": "https://static.vinwonders.com/production/pho-bo-ha-noi.jpeg"
+                },
+                {
+                    "id": 3,
+                    "name": "Bánh mì kẹp",
+                    "description": "Bánh mì kẹp thịt nguội, pate, chả lụa và rau thơm.",
+                    "price": 25000,
+                    "image": "https://tse1.mm.bing.net/th/id/OIP.IxSQxenayDYM2oZcHwj7PgHaEo?pid=Api&P=0&h=220"
+                },
+                {
+                    "id": 4,
+                    "name": "Gà rán giòn",
+                    "description": "Thịt gà tẩm ướp đặc biệt, chiên giòn rụm, vàng ươm.",
+                    "price": 50000,
+                    "image": "https://demoda.vn/wp-content/uploads/2022/01/anh-mon-ga-ran.jpeg"
+                },
+                {
+                    "id": 5,
+                    "name": "Cơm rang dưa bò",
+                    "description": "Cơm rang dưa chua, thịt bò xào thơm lừng.",
+                    "price": 45000,
+                    "image": "https://barona.vn/storage/meo-vat/45/com-rang-dua-bo-thanh-pham.jpg"
+                },
+                {
+                    "id": 6,
+                    "name": "Nem lụi",
+                    "description": "Nem lụi nướng than hoa, cuốn bánh tráng rau sống, chấm sốt đậu phộng.",
+                    "price": 30000,
+                    "image": "https://www.tastingtable.com/img/gallery/nem-lui-hue-the-vietnamese-pork-street-food-specialty-you-need-to-try/l-intro-1666038074.jpg"
+                },
+                {
+                    "id": 7,
+                    "name": "Bún riêu cua",
+                    "description": "Bún riêu cua đồng, gạch cua béo ngậy, đậu phụ chiên, chả lụa.",
+                    "price": 35000,
+                    "image": "https://static-images.vnncdn.net/files/publish/2023/4/3/bun-rieu-cua-fb-464.jpg"
+                },
+                {
+                    "id": 8,
+                    "name": "Trà sữa trân châu",
+                    "description": "Trà sữa truyền thống, trân châu đen dai ngon.",
+                    "price": 20000,
+                    "image": "https://www.disneycooking.com/wp-content/uploads/2020/09/tra-sua-tran-chau.jpg"
+                }
+            ];
+
+            const productsGrid = document.getElementById('products-grid');
+            const cartCountElement = document.getElementById('cart-count');
+
+            // Cập nhật số lượng sản phẩm trong giỏ hàng từ sessionStorage
+            const updateCartCount = () => {
+                const cart = JSON.parse(sessionStorage.getItem('cart')) || [];
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCountElement.textContent = totalItems;
+            };
+
+            // Render danh sách sản phẩm
+            const renderProducts = () => {
+                productsGrid.innerHTML = '';
+                productsData.forEach(product => {
+                    const productCard = document.createElement('div');
+                    productCard.classList.add('product-card');
+                    productCard.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="product-info">
+                            <h3>${product.name}</h3>
+                            <p>${product.description}</p>
+                            <div class="product-price">${product.price.toLocaleString('vi-VN')}đ</div>
+                            <button class="add-to-cart-btn" data-id="${product.id}">Thêm vào giỏ</button>
+                        </div>
+                    `;
+                    productsGrid.appendChild(productCard);
+                });
+
+                // Gắn sự kiện click cho các nút "Thêm vào giỏ"
+                document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const productId = parseInt(e.target.dataset.id);
+                        const productToAdd = productsData.find(p => p.id === productId);
+                        addToCart(productToAdd);
+                    });
+                });
+            };
+
+            // Thêm sản phẩm vào giỏ hàng
+            const addToCart = (product) => {
+                let cart = JSON.parse(sessionStorage.getItem('cart')) || [];
+                const existingItem = cart.find(item => item.id === product.id);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ ...product, quantity: 1 });
+                }
+                
+                sessionStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                alert(`${product.name} đã được thêm vào giỏ hàng!`);
+            };
+
+            // Chạy các hàm khi trang được tải
+            renderProducts();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
